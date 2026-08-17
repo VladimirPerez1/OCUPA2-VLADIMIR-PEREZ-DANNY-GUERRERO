@@ -7,10 +7,6 @@ import android.net.Uri
 import android.util.Base64
 import java.io.ByteArrayOutputStream
 
-/**
- * Convierte una imagen (desde su Uri) a un data URI base64,
- * comprimiéndola para no exceder el límite de 8 MB que acepta el API.
- */
 fun uriToBase64(context: Context, uri: Uri, maxDimension: Int = 1280, quality: Int = 80): String? {
     return try {
         val inputStream = context.contentResolver.openInputStream(uri) ?: return null
